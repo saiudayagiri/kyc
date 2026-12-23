@@ -1,0 +1,23 @@
+name: Know Your Contributor
+description: Show a pull request author's public track record to the reviewer.
+branding:
+  icon: user-check
+  color: blue
+inputs:
+  github-token:
+    description: Token used to read public data and, if comments are on, to post the comment.
+    default: ${{ github.token }}
+  comment:
+    description: >
+      When to post the report as a pull request comment: "never" (default, the
+      report only goes to the job summary), "caution" (only when there are
+      caution flags) or "always".
+    default: never
+outputs:
+  level:
+    description: known, established, some, new, caution, bot or unknown.
+  report:
+    description: The full report as JSON.
+runs:
+  using: node24
+  main: action/run.js

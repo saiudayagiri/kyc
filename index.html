@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Your Contributor</title>
+  <meta name="description" content="Look up a GitHub contributor's public pull request track record before you review their work.">
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <h1>Know your contributor</h1>
+      <p class="lede">Before you spend an hour reviewing a pull request, see how the author's earlier pull requests were received by other maintainers.</p>
+    </header>
+
+    <form id="lookup" class="lookup" autocomplete="off">
+      <label for="who">GitHub username or pull request link</label>
+      <div class="lookup-row">
+        <input id="who" name="who" type="text" placeholder="octocat or https://github.com/owner/repo/pull/123" spellcheck="false" autocapitalize="off" required>
+        <button type="submit" id="go">Look up</button>
+      </div>
+      <details class="options">
+        <summary>Options</summary>
+        <div class="option">
+          <label for="repo">Your repository</label>
+          <input id="repo" name="repo" type="text" placeholder="owner/name" spellcheck="false" autocapitalize="off">
+          <p class="hint">Shows whether this person has worked in your repository before. Filled in for you when you paste a pull request link.</p>
+        </div>
+        <div class="option">
+          <label for="token">GitHub token</label>
+          <input id="token" name="token" type="password" placeholder="Not needed for a few lookups">
+          <p class="hint">Without a token GitHub allows about one lookup a minute. A token with no permissions ticked is enough. It stays in this browser tab and is sent only to api.github.com.</p>
+        </div>
+      </details>
+    </form>
+
+    <section id="status" class="status" role="status" aria-live="polite" hidden></section>
+    <section id="result" aria-live="polite"></section>
+
+    <footer class="foot">
+      <p>This page reads public GitHub data straight from your browser and stores nothing. It shows facts and a few flags, never a verdict: a new contributor is not a bad contributor.</p>
+      <p><a href="https://github.com/saiudayagiri/kyc">Source code</a>, including <a href="https://github.com/saiudayagiri/kyc/blob/main/src/thresholds.js">the exact rules behind each flag</a>.</p>
+    </footer>
+  </main>
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>

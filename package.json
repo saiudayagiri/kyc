@@ -1,0 +1,21 @@
+{
+  "name": "know-your-contributor",
+  "version": "0.1.0",
+  "description": "Know Your Contributor: look up a GitHub contributor's public track record before you review their pull request.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "kyc": "bin/kyc.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8474"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["github", "maintainers", "pull-requests", "contributors", "open-source"]
+}
